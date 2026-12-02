@@ -8,7 +8,7 @@ pipeline{
         }
         stage('build'){
             steps{
-                echo 'compiling java aplication'
+                echo 'compiling java application'
                 bat 'javac app.java apptest.java'
             }
         }
@@ -21,18 +21,16 @@ pipeline{
         stage('run application'){
             steps{
                 echo 'running java application'
-                bat 'java -cp app'
+                bat 'java -cp . app'
             }
-            
         }
     }
     post{
         success{
-            echo 'CI pipeline completed succesfully'
+            echo 'CI pipeline completed successfully'
         }
         failure{
-            echo 'pipeline failedgit add .'
+            echo 'pipeline failed'
         }
     }
 }
-
